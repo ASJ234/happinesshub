@@ -23,6 +23,7 @@ import {
   Contact,
   Store,
   UserPlus,
+  Gift,
 } from "lucide-react";
 
 export type Role = "viewer" | "creator" | "provider" | "vendor" | "admin";
@@ -80,6 +81,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Masseuse", href: "/dashboard/masseuse", icon: Hand, roles: ALL_ROLES, section: "main" },
   { label: "Hookups", href: "/dashboard/hookups", icon: Sparkles, roles: ALL_ROLES, section: "main" },
   { label: "Live", href: "/dashboard/live", icon: Radio, roles: ALL_ROLES, section: "main" },
+  { label: "Gift Credit", href: "/dashboard/live/gift-credit", icon: Gift, roles: ALL_ROLES, section: "main" },
   { label: "Explore", href: "/dashboard/explore", icon: Compass, roles: ALL_ROLES, section: "main" },
 
   { label: "Creator Dashboard", href: "/dashboard/creator-dashboard", icon: LayoutDashboard, roles: CREATOR_ROLES, section: "studio" },

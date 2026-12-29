@@ -6,11 +6,8 @@ import { fetchSubscriptionPlans } from "@/lib/videos";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { SubscriptionPanel } from "@/components/subscription/SubscriptionPanel";
-import { StatCard } from "@/components/ui/StatCard";
-import { GiftTopUpForm } from "@/components/wallet/GiftTopUpForm";
-import { money } from "@/lib/wallet";
+import { GiftCreditRedirect } from "@/components/subscription/GiftCreditRedirect";
 import { paymentMode } from "@/lib/payment-links";
-import { fetchGiftTopUpState } from "@/lib/gift-topups";
 import { subscriptionState, type SubscriptionRecord } from "@/lib/subscriptions";
 
 export default async function SubscriptionPage() {
@@ -45,8 +42,7 @@ export default async function SubscriptionPage() {
     );
   }
 
-  const [topUp, latestResult, plans, giftBalance] = await Promise.all([
-    fetchGiftTopUpState(supabase, user.id),
+  const [latestResult, plans] = await Promise.all([
     supabase
       .from("subscriptions")
       .select("*")
@@ -54,7 +50,6 @@ export default async function SubscriptionPage() {
       .order("created_at", { ascending: false })
       .limit(10),
     fetchSubscriptionPlans(supabase),
-    supabase.rpc("gift_balance").then(({ data }) => Number(data ?? 0)),
   ]);
 
   // A running subscription wins over a newer failed or abandoned attempt.
@@ -65,6 +60,7 @@ export default async function SubscriptionPage() {
 
   return (
     <div className="space-y-6">
+      <GiftCreditRedirect />
       <PageHeader
         icon={<CreditCard className="text-primary" size={28} />}
         title="Subscription"
@@ -78,15 +74,16 @@ export default async function SubscriptionPage() {
         state={state}
       />
 
-      <section id="gift-credit" className="scroll-mt-24 space-y-4">
-        <h2 className="text-lg font-semibold">Gift credit</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <StatCard label="Gift credit to spend on live streams" value={money(giftBalance)} icon={Gift} />
-          <div className="lg:col-span-2">
-            <GiftTopUpForm topUp={topUp} />
-          </div>
-        </div>
-      </section>
+      <p className="flex items-start gap-2 text-sm text-muted">
+        <Gift size={15} className="mt-0.5 shrink-0" />
+        <span>
+          Looking to send gifts on live streams? Gift credit is bought separately on the{" "}
+          <Link href="/dashboard/live/gift-credit" className="text-primary hover:underline">
+            Gift Credit page
+          </Link>
+          .
+        </span>
+      </p>
     </div>
   );
 }
