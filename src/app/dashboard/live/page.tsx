@@ -1,7 +1,9 @@
-import { Radio } from "lucide-react";
+import { Gift, Radio } from "lucide-react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
+import { chipButtonClass } from "@/components/ui/styles";
 import { CategoryFeed } from "@/components/dashboard/CategoryFeed";
 import { LiveStreamCard } from "@/components/live/LiveStreamCard";
 import { parsePage } from "@/lib/paging";
@@ -34,6 +36,12 @@ export default async function LivePage({
           liveDays.length > 0
             ? `Going live is allowed on ${liveDaysLabel(liveDays)}`
             : "Live streams are paused for now"
+        }
+        actions={
+          <Link href="/dashboard/live/gift-credit" className={chipButtonClass}>
+            <Gift size={14} />
+            Gift credit
+          </Link>
         }
       />
 

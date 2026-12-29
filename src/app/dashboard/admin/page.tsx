@@ -175,7 +175,7 @@ export default async function AdminPage({
         </div>
         <GiftPackagesForm
           packages={giftPackages}
-          redirectUrl={`${siteUrl}/dashboard/subscription#gift-credit`}
+          redirectUrl={`${siteUrl}/dashboard/live/gift-credit`}
           callbackUrl={`${siteUrl}/api/webhooks/marzpay-link?for=gift`}
         />
       </Card>

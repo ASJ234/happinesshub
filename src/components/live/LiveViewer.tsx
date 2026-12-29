@@ -229,10 +229,9 @@ export function LiveViewer({
             </div>
 
             <p className="text-[11px] text-muted mt-3">
-              <Link href="/dashboard/subscription#gift-credit" className="text-primary hover:underline">
+              <Link href="/dashboard/live/gift-credit" className="text-primary hover:underline">
                 Top up your gift credit
-              </Link>{" "}
-              on the Subscription page.
+              </Link>
             </p>
           </div>
         )}
